@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bursa Garasi — Jual Beli Mobil Terpercaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0A0F1E;--navy2:#141B2D;--orange:#F97316;--orange-dark:#EA6A08;
+  --bg:#F0F2F7;--card:#FFFFFF;--text:#1A1F2E;--muted:#6B7280;--border:#E2E6EE;
+  --ready:#16A34A;--ready-bg:#DCFCE7;--booking:#D97706;--booking-bg:#FEF3C7;
+  --sold:#DC2626;--sold-bg:#FEE2E2;--radius:14px;--radius-sm:8px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* HEADER */
+header{background:var(--navy);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(249,115,22,.2)}
+.header-inner{max-width:1280px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.logo-icon{width:38px;height:38px;background:var(--orange);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;color:#fff}
+.logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;letter-spacing:.5px;color:#fff;line-height:1;display:flex;flex-direction:column}
+.logo-text span{font-size:10px;font-family:'Inter',sans-serif;font-weight:400;color:rgba(255,255,255,.45);letter-spacing:2px;text-transform:uppercase}
+.header-search{flex:1;max-width:440px;margin:0 auto}
+.header-search input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:9px 18px;color:#fff;font-size:14px;outline:none;transition:.2s}
+.header-search input::placeholder{color:rgba(255,255,255,.35)}
+.header-search input:focus{background:rgba(255,255,255,.1);border-color:var(--orange)}
+.header-right{display:flex;align-items:center;gap:16px;margin-left:auto}
+.stat-pill{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.5);padding:5px 12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:40px}
+.stat-pill b{color:#fff;font-weight:600}
+
+/* HERO */
+.hero-strip{background:linear-gradient(135deg,var(--navy) 0%,#1A2640 100%);padding:32px 24px 28px;border-bottom:1px solid rgba(249,115,22,.15)}
+.hero-inner{max-width:1280px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:800;color:#fff;line-height:1;letter-spacing:-.5px}
+.hero-title .accent{color:var(--orange)}
+.hero-sub{color:rgba(255,255,255,.45);font-size:14px;margin-top:6px}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{padding:8px 16px;border-radius:40px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:rgba(255,255,255,.7);font-size:13px;font-family:'Inter',sans-serif;cursor:pointer;transition:.2s;white-space:nowrap}
+.filter-btn:hover,.filter-btn.active{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* GRID */
+.grid-section{max-width:1280px;margin:0 auto;padding:0 24px 40px}
+.car-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+
+/* SKELETON LOADING */
+.skeleton{background:linear-gradient(90deg,#e8ecf4 25%,#f5f7fa 50%,#e8ecf4 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:var(--radius)}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skel-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.skel-img{height:175px}
+.skel-body{padding:16px 18px 18px}
+.skel-line{height:14px;border-radius:4px;margin-bottom:10px}
+.skel-line.w70{width:70%}
+.skel-line.w50{width:50%}
+.skel-line.w90{width:90%;height:22px}
+
+/* CARD */
+.car-card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);transition:transform .22s,box-shadow .22s;cursor:default}
+.car-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.1)}
+.thumb-wrap{position:relative;overflow:hidden}
+.thumb-wrap img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#E8ECF4;transition:transform .3s}
+.car-card:hover .thumb-wrap img{transform:scale(1.04)}
+.status-badge{position:absolute;top:12px;left:12px;padding:4px 11px;border-radius:40px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;gap:5px}
+.status-badge::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.badge-ready{background:var(--ready-bg);color:var(--ready)}
+.badge-ready::before{background:var(--ready);animation:pulse 1.5s infinite}
+.badge-booking{background:var(--booking-bg);color:var(--booking)}
+.badge-booking::before{background:var(--booking)}
+.badge-sold{background:var(--sold-bg);color:var(--sold)}
+.badge-sold::before{background:var(--sold)}
+.thumb-overlay-sold{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.sold-label{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:800;color:#fff;letter-spacing:2px;border:3px solid rgba(255,255,255,.7);padding:4px 18px;border-radius:4px;transform:rotate(-12deg);opacity:.85}
+.fav-btn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:.2s;color:#ccc}
+.fav-btn.active,.fav-btn:hover{color:#EF4444}
+.card-body{padding:16px 18px 18px}
+.car-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--text);line-height:1.15;margin-bottom:4px}
+.car-sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.car-price{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:var(--orange);line-height:1;margin-bottom:12px}
+.car-price .currency{font-size:14px;font-weight:500;margin-right:2px}
+.car-specs{display:flex;border-top:1px solid var(--border);padding-top:12px}
+.spec{flex:1;text-align:center;padding:0 8px}
+.spec:not(:last-child){border-right:1px solid var(--border)}
+.spec-val{font-size:13px;font-weight:600;color:var(--text);display:block;line-height:1.2}
+.spec-key{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;display:block}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted);grid-column:1/-1}
+.empty-state .icon{font-size:48px;margin-bottom:16px}
+.empty-state h3{font-size:18px;font-weight:600;color:var(--text);margin-bottom:8px}
+
+/* SORT BAR */
+.sort-select{padding:7px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;font-size:13px;color:var(--text);outline:none;cursor:pointer}
+
+/* FOOTER BAR */
+.footer-bar{background:var(--navy);border-top:1px solid rgba(255,255,255,.07);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.25)}
+.footer-copy span{color:var(--orange)}
+.btn-admin-login{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:rgba(255,255,255,.45);font-size:12px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;transition:.2s}
+.btn-admin-login:hover{background:rgba(249,115,22,.15);border-color:rgba(249,115,22,.4);color:var(--orange)}
+
+/* LOGIN MODAL */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;align-items:center;justify-content:center}
+.modal-backdrop.open{display:flex}
+.modal-box{background:#141B2D;border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:36px 32px;width:100%;max-width:380px;margin:16px;animation:modalIn .2s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-head{text-align:center;margin-bottom:24px}
+.modal-icon{width:48px;height:48px;background:var(--orange);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:20px}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;color:#fff}
+.modal-sub{font-size:12px;color:rgba(255,255,255,.35);margin-top:3px}
+.modal-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.modal-label{font-size:11px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.6px;text-transform:uppercase}
+.modal-input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-sm);padding:11px 14px;color:#fff;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:.2s}
+.modal-input::placeholder{color:rgba(255,255,255,.2)}
+.modal-input:focus{border-color:var(--orange);background:rgba(249,115,22,.07)}
+.pass-wrap{position:relative}
+.pass-wrap .modal-input{padding-right:42px}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:rgba(255,255,255,.3);font-size:15px;padding:0;line-height:1;transition:.2s}
+.eye-btn:hover{color:rgba(255,255,255,.6)}
+.modal-err{font-size:12px;color:#FCA5A5;background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.25);border-radius:6px;padding:9px 12px;margin-bottom:14px;display:none}
+.modal-err.show{display:block}
+.btn-masuk{width:100%;padding:12px;border-radius:var(--radius-sm);border:none;background:var(--orange);color:#fff;font-size:14px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:.2s;margin-bottom:10px}
+.btn-masuk:hover{background:var(--orange-dark)}
+.btn-masuk:active{transform:scale(.98)}
+.btn-masuk:disabled{opacity:.5;cursor:not-allowed}
+.btn-batal{width:100%;padding:10px;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.4);font-size:13px;font-family:'Inter',sans-serif;cursor:pointer;transition:.2s}
+.btn-batal:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.7)}
+
+/* ADMIN PANEL */
+.admin-section{background:var(--navy);border-top:3px solid var(--orange);display:none}
+.admin-inner{max-width:1280px;margin:0 auto;padding:36px 24px}
+.admin-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.admin-badge{background:var(--orange);color:#fff;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:4px}
+.admin-title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:#fff;letter-spacing:.3px}
+.admin-sub{font-size:13px;color:rgba(255,255,255,.4);margin-top:2px}
+.admin-user{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:40px;padding:5px 14px 5px 6px}
+.admin-avatar{width:28px;height:28px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.admin-uname{font-size:12px;font-weight:600;color:#fff}
+.admin-urole{font-size:10px;color:rgba(255,255,255,.35)}
+.btn-logout{padding:6px 14px;border-radius:40px;border:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(255,255,255,.45);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;transition:.2s}
+.btn-logout:hover{background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.35);color:#FCA5A5}
+
+/* ADMIN FORM */
+.admin-form{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:28px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px 20px;margin-bottom:20px}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg.full{grid-column:1/-1}
+.flabel{font-size:11px;font-weight:600;color:rgba(255,255,255,.45);letter-spacing:.5px;text-transform:uppercase}
+.finput,.fselect{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-sm);padding:10px 14px;color:#fff;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:.2s;appearance:none}
+.finput::placeholder{color:rgba(255,255,255,.2)}
+.finput:focus,.fselect:focus{border-color:var(--orange);background:rgba(249,115,22,.07)}
+.fselect option{background:var(--navy2);color:#fff}
+
+/* File Upload */
+.file-upload-area{position:relative;border:1.5px dashed rgba(255,255,255,.15);border-radius:var(--radius-sm);padding:20px;text-align:center;cursor:pointer;transition:.2s;background:rgba(255,255,255,.03)}
+.file-upload-area:hover,.file-upload-area.drag{border-color:rgba(249,115,22,.5);background:rgba(249,115,22,.05)}
+.file-upload-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.file-upload-icon{font-size:28px;margin-bottom:6px}
+.file-upload-text{font-size:13px;color:rgba(255,255,255,.4);line-height:1.5}
+.file-upload-text b{color:rgba(255,255,255,.65)}
+.file-name-tag{display:none;margin-top:8px;font-size:12px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);border-radius:4px;padding:4px 10px;color:var(--orange);word-break:break-all}
+.img-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.img-preview-box{aspect-ratio:16/10;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.1);overflow:hidden;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.2);font-size:12px;text-align:center}
+.img-preview-box img{width:100%;height:100%;object-fit:cover;display:none}
+
+/* Status toggle */
+.status-toggle{display:flex;gap:8px}
+.status-opt{flex:1;padding:10px 8px;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:rgba(255,255,255,.45);font-size:13px;font-weight:500;text-align:center;cursor:pointer;transition:.2s;user-select:none}
+.status-opt:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.75)}
+.status-opt.sel-ready{background:var(--ready-bg);border-color:var(--ready);color:var(--ready)}
+.status-opt.sel-booking{background:var(--booking-bg);border-color:var(--booking);color:var(--booking)}
+.status-opt.sel-sold{background:var(--sold-bg);border-color:var(--sold);color:var(--sold)}
+
+/* Form Actions */
+.form-mode-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.25);border-radius:var(--radius-sm);margin-bottom:16px}
+.form-mode-bar span{font-size:13px;color:rgba(255,255,255,.7);flex:1}
+.btn-cancel-edit{padding:5px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.15);background:transparent;color:rgba(255,255,255,.45);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;transition:.2s}
+.btn-cancel-edit:hover{color:#FCA5A5;border-color:rgba(220,38,38,.4)}
+.form-actions{display:flex;gap:12px;justify-content:flex-end;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);margin-top:4px}
+.btn-reset{padding:11px 22px;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.15);background:transparent;color:rgba(255,255,255,.45);font-size:14px;font-family:'Inter',sans-serif;cursor:pointer;transition:.2s}
+.btn-reset:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.75)}
+.btn-submit{padding:11px 28px;border-radius:var(--radius-sm);border:none;background:var(--orange);color:#fff;font-size:14px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:8px}
+.btn-submit:hover{background:var(--orange-dark)}
+.btn-submit:active{transform:scale(.98)}
+.btn-submit:disabled{opacity:.5;cursor:not-allowed}
+
+/* MANAGE TABLE */
+.manage-section{margin-top:32px}
+.manage-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:rgba(255,255,255,.75);margin-bottom:14px;letter-spacing:.3px}
+.tbl-wrap{border-radius:var(--radius-sm);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.manage-table{width:100%;border-collapse:collapse;font-size:13px}
+.manage-table th{background:rgba(255,255,255,.05);color:rgba(255,255,255,.4);font-weight:600;letter-spacing:.5px;text-transform:uppercase;font-size:11px;padding:11px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+.manage-table td{padding:12px 14px;color:rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.04)}
+.manage-table tr:last-child td{border-bottom:none}
+.manage-table tr:hover td{background:rgba(255,255,255,.02)}
+.td-img{width:52px;height:36px;object-fit:cover;border-radius:4px;display:block;background:rgba(255,255,255,.05)}
+.td-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:40px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.td-ready{background:rgba(22,163,74,.15);color:#4ADE80}
+.td-booking{background:rgba(217,119,6,.15);color:#FCD34D}
+.td-sold{background:rgba(220,38,38,.15);color:#FCA5A5}
+.td-action{display:flex;gap:6px}
+.act-btn{padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.45);font-size:12px;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.act-edit:hover{border-color:var(--booking);color:var(--booking);background:rgba(217,119,6,.1)}
+.act-del:hover{border-color:var(--sold);color:var(--sold);background:rgba(220,38,38,.1)}
+
+/* SPINNER */
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:#16A34A;color:#fff;padding:12px 20px;border-radius:var(--radius-sm);font-size:14px;font-weight:500;transform:translateY(80px);opacity:0;transition:.3s;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{transform:none;opacity:1}
+
+@media(max-width:680px){
+  .header-inner{flex-wrap:wrap;height:auto;padding:12px 16px;gap:10px}
+  .header-search{order:3;max-width:100%;width:100%}
+  .hero-inner{flex-direction:column;align-items:flex-start}
+  .grid-section{padding:0 16px 32px}
+  .admin-inner{padding:24px 16px}
+  .admin-form{padding:18px}
+  .img-grid{grid-template-columns:1fr}
+  .tbl-wrap{overflow-x:auto}
+  .form-actions{flex-direction:column}
+  .btn-reset,.btn-submit{width:100%;justify-content:center}
+  .admin-hdr{flex-direction:column;align-items:flex-start}
+  .modal-box{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">BG</div>
+      <div class="logo-text">BURSA GARASI<span>Jual Beli Mobil</span></div>
+    </a>
+    <div class="header-search">
+      <input type="text" id="searchInput" placeholder="Cari merk, model, atau tahun..." oninput="renderGrid()">
+    </div>
+    <div class="header-right">
+      <div class="stat-pill"><b id="totalCount">0</b>&nbsp;Mobil Ready</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-strip">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-title">Temukan Mobil<br><span class="accent">Impian Anda</span></div>
+      <div class="hero-sub">Pilihan terlengkap &middot; Harga transparan &middot; Kondisi terjamin</div>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter('all',this)">Semua</button>
+      <button class="filter-btn" onclick="setFilter('ready',this)">&#9989; Ready</button>
+      <button class="filter-btn" onclick="setFilter('booking',this)">&#128993; Booking</button>
+      <button class="filter-btn" onclick="setFilter('sold',this)">&#128992; Sold</button>
+    </div>
+  </div>
+</section>
+
+<!-- SORT BAR -->
+<div style="max-width:1280px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <div style="font-size:13px;color:var(--muted)">Menampilkan <strong id="shownCount" style="color:var(--text)">0</strong> kendaraan</div>
+  <select class="sort-select" onchange="activeSort=this.value;renderGrid()">
+    <option value="">Urutkan</option>
+    <option value="price-asc">Harga: Terendah</option>
+    <option value="price-desc">Harga: Tertinggi</option>
+    <option value="year-desc">Tahun: Terbaru</option>
+    <option value="year-asc">Tahun: Terlama</option>
+    <option value="km-asc">KM: Terendah</option>
+  </select>
+</div>
+
+<!-- GRID -->
+<section class="grid-section">
+  <div class="car-grid" id="carGrid">
+    <!-- skeleton placeholder -->
+    ${[1,2,3,4,5,6].map(()=>`
+    <div class="skel-card">
+      <div class="skel-img skeleton"></div>
+      <div class="skel-body">
+        <div class="skel-line w90 skeleton"></div>
+        <div class="skel-line w50 skeleton"></div>
+        <div class="skel-line w70 skeleton"></div>
+      </div>
+    </div>`).join('')}
+  </div>
+</section>
+
+<!-- FOOTER BAR -->
+<div class="footer-bar">
+  <div class="footer-copy">&copy; 2025 <span>Bursa Garasi</span> &mdash; Platform Jual Beli Mobil Terpercaya</div>
+  <button class="btn-admin-login" onclick="openLoginModal()">&#128274; Admin Panel</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<section class="admin-section" id="adminPanel">
+  <div class="admin-inner">
+
+    <div class="admin-hdr">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+          <span class="admin-badge">ADMIN</span>
+          <div class="admin-title">Kelola Inventori</div>
+        </div>
+        <div class="admin-sub">Tambah atau perbarui data kendaraan di showroom Anda</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="admin-user">
+          <div class="admin-avatar">A</div>
+          <div>
+            <div class="admin-uname">Administrator</div>
+            <div class="admin-urole">Super Admin</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="doLogout()">&#8592; Keluar</button>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="admin-form">
+
+      <!-- Edit mode indicator -->
+      <div class="form-mode-bar" id="editModeBanner" style="display:none">
+        <span>&#9998; <b>Mode Edit</b> &mdash; sedang mengedit data kendaraan</span>
+        <button class="btn-cancel-edit" onclick="cancelEdit()">Batal Edit</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="fg">
+          <label class="flabel">Merk &amp; Model</label>
+          <input class="finput" id="f_name" type="text" placeholder="cth. Toyota Avanza G">
+        </div>
+        <div class="fg">
+          <label class="flabel">Tahun</label>
+          <input class="finput" id="f_year" type="number" placeholder="2022" min="1990" max="2030">
+        </div>
+        <div class="fg">
+          <label class="flabel">Harga (Rp)</label>
+          <input class="finput" id="f_price" type="number" placeholder="195000000">
+        </div>
+        <div class="fg">
+          <label class="flabel">Kilometer</label>
+          <input class="finput" id="f_km" type="number" placeholder="25000">
+        </div>
+        <div class="fg">
+          <label class="flabel">Warna</label>
+          <input class="finput" id="f_color" type="text" placeholder="Putih Pearl">
+        </div>
+        <div class="fg">
+          <label class="flabel">Transmisi</label>
+          <select class="fselect" id="f_trans">
+            <option value="Matik">Matik</option>
+            <option value="Manual">Manual</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="fg" style="margin-bottom:20px">
+        <label class="flabel">Status Kendaraan</label>
+        <div class="status-toggle">
+          <div class="status-opt" id="s_ready"    onclick="pickStatus('ready')"  >&#9989; Ready</div>
+          <div class="status-opt" id="s_booking"  onclick="pickStatus('booking')">&#128993; Booking</div>
+          <div class="status-opt" id="s_sold"     onclick="pickStatus('sold')"   >&#128992; Sold</div>
+        </div>
+      </div>
+
+      <!-- Foto dari disk lokal -->
+      <div class="fg full" style="margin-bottom:4px">
+        <label class="flabel">Foto Kendaraan (dari disk lokal)</label>
+        <div class="img-grid">
+          <div>
+            <div class="file-upload-area" id="uploadArea">
+              <input type="file" id="f_img" accept="image/*" onchange="handleFile(this)">
+              <div class="file-upload-icon">&#128247;</div>
+              <div class="file-upload-text"><b>Klik untuk pilih foto</b><br>atau drag &amp; drop di sini<br><span style="font-size:11px;opacity:.6">JPG, PNG, WEBP &mdash; maks 10 MB</span></div>
+            </div>
+            <div class="file-name-tag" id="fileNameTag"></div>
+          </div>
+          <div class="img-preview-box" id="imgPreviewBox">
+            <img id="imgPreview" alt="Preview">
+            <span id="previewPlaceholder" style="padding:12px">&#128247;<br>Pratinjau foto<br>akan tampil di sini</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-reset" onclick="resetForm()">Bersihkan</button>
+        <button class="btn-submit" id="submitBtn" onclick="saveCar()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          <span id="submitLabel">Tambah Kendaraan</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="manage-section">
+      <div class="manage-title">&#128203; Daftar Kendaraan</div>
+      <div class="tbl-wrap">
+        <table class="manage-table">
+          <thead>
+            <tr><th>Foto</th><th>Kendaraan</th><th>Tahun</th><th>KM</th><th>Harga</th><th>Status</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal-backdrop" id="loginModal" onclick="backdropClose(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-icon">&#128274;</div>
+      <div class="modal-title">Login Admin</div>
+      <div class="modal-sub">Masuk untuk mengakses panel pengelolaan</div>
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Username</label>
+      <input class="modal-input" id="loginUser" type="text" placeholder="Username" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Password</label>
+      <div class="pass-wrap">
+        <input class="modal-input" id="loginPass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+        <button class="eye-btn" id="eyeBtn" onclick="togglePass()">&#128065;</button>
+      </div>
+    </div>
+    <div class="modal-err" id="loginErr">&#9888; Username atau password salah.</div>
+    <button class="btn-masuk" id="loginBtn" onclick="doLogin()">Masuk</button>
+    <button class="btn-batal" onclick="closeLoginModal()">Batal</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──
+const CREDS = { u: 'admin', p: 'bursa123' };
+let cars          = [];
+let activeFilter  = 'all';
+let activeSort    = '';
+let selectedStatus= 'ready';
+let editingId     = null;   // null = tambah baru, number = sedang edit
+
+// ── API HELPERS ──
+async function apiFetch(url, opts={}) {
+  const res = await fetch(url, opts);
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+// Muat semua data dari server
+async function loadCars() {
+  try {
+    cars = await apiFetch('/api/cars');
+    renderGrid();
+  } catch(e) {
+    showToast('Gagal memuat data. Pastikan server berjalan.', '#DC2626');
+  }
+}
+
+// ── RENDER GRID ──
+function renderGrid() {
+  let data = [...cars];
+  if (activeFilter !== 'all') data = data.filter(c => c.status === activeFilter);
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  if (q) data = data.filter(c => c.name.toLowerCase().includes(q) || String(c.year).includes(q));
+  if (activeSort === 'price-asc')  data.sort((a,b) => a.price - b.price);
+  if (activeSort === 'price-desc') data.sort((a,b) => b.price - a.price);
+  if (activeSort === 'year-desc')  data.sort((a,b) => b.year  - a.year);
+  if (activeSort === 'year-asc')   data.sort((a,b) => a.year  - b.year);
+  if (activeSort === 'km-asc')     data.sort((a,b) => a.km    - b.km);
+
+  document.getElementById('totalCount').textContent = cars.filter(c => c.status === 'ready').length;
+  document.getElementById('shownCount').textContent = data.length;
+
+  const grid = document.getElementById('carGrid');
+  if (!data.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="icon">🚗</div><h3>Belum ada kendaraan</h3><p>Gunakan panel admin untuk menambahkan kendaraan.</p></div>`;
+    return;
+  }
+  grid.innerHTML = data.map(c => {
+    const overlay = c.status === 'sold' ? `<div class="thumb-overlay-sold"><div class="sold-label">SOLD</div></div>` : '';
+    const imgSrc  = c.img || '/static/placeholder.png';
+    return `<div class="car-card">
+      <div class="thumb-wrap">
+        <img src="${imgSrc}" alt="${c.name}" onerror="this.style.opacity='.25'">
+        <div class="status-badge badge-${c.status}">${c.status==='ready'?'Ready':c.status==='booking'?'Booking':'Sold'}</div>
+        <button class="fav-btn" onclick="this.classList.toggle('active')" title="Favorit">&#9829;</button>
+        ${overlay}
+      </div>
+      <div class="card-body">
+        <div class="car-name">${c.name}</div>
+        <div class="car-sub">${c.color||''} &middot; ${c.trans||'Matik'}</div>
+        <div class="car-price"><span class="currency">Rp</span>${fmt(c.price)}</div>
+        <div class="car-specs">
+          <div class="spec"><span class="spec-val">${c.year}</span><span class="spec-key">Tahun</span></div>
+          <div class="spec"><span class="spec-val">${fmt(c.km)}&thinsp;km</span><span class="spec-key">Kilometer</span></div>
+          <div class="spec"><span class="spec-val">${c.trans||'&mdash;'}</span><span class="spec-key">Transmisi</span></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  renderTable();
+}
+
+function fmt(n) { return Number(n).toLocaleString('id-ID'); }
+
+// ── ADMIN TABLE ──
+function renderTable() {
+  const tbody = document.getElementById('adminTableBody');
+  if (!cars.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:rgba(255,255,255,.2);padding:24px">Belum ada data kendaraan</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = cars.map(c => {
+    const tLabel = c.status === 'ready' ? 'Ready' : c.status === 'booking' ? 'Booking' : 'Sold';
+    return `<tr>
+      <td><img class="td-img" src="${c.img||''}" alt="" onerror="this.style.opacity='.2'"></td>
+      <td style="font-weight:500">${c.name}</td>
+      <td>${c.year}</td>
+      <td>${fmt(c.km)} km</td>
+      <td style="font-weight:600;color:#F97316">Rp ${fmt(c.price)}</td>
+      <td><span class="td-badge td-${c.status}">${tLabel}</span></td>
+      <td><div class="td-action">
+        <button class="act-btn act-edit" onclick="startEdit(${c.id})">Edit</button>
+        <button class="act-btn act-del"  onclick="deleteCar(${c.id})">Hapus</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── FILTER & SORT ──
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid();
+}
+
+// ── STATUS SELECTOR ──
+function pickStatus(s) {
+  selectedStatus = s;
+  ['ready','booking','sold'].forEach(x => {
+    document.getElementById('s_'+x).className = 'status-opt' + (s === x ? ' sel-'+x : '');
+  });
+}
+pickStatus('ready');
+
+// ── FILE UPLOAD ──
+function handleFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 10 * 1024 * 1024) { showToast('File terlalu besar! Maks 10MB.', '#DC2626'); return; }
+  const tag = document.getElementById('fileNameTag');
+  tag.textContent = '📎 ' + file.name;
+  tag.style.display = 'block';
+  // Buat preview lokal
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('imgPreview');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    document.getElementById('previewPlaceholder').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── SAVE (ADD or UPDATE) ──
+async function saveCar() {
+  const name  = document.getElementById('f_name').value.trim();
+  const year  = document.getElementById('f_year').value;
+  const price = document.getElementById('f_price').value;
+  const km    = document.getElementById('f_km').value;
+  const color = document.getElementById('f_color').value.trim();
+  const trans = document.getElementById('f_trans').value;
+
+  if (!name || !year || !price || !km) {
+    showToast('⚠️ Lengkapi data wajib: Nama, Tahun, Harga, KM', '#D97706');
+    return;
+  }
+
+  const fd = new FormData();
+  fd.append('name',   name);
+  fd.append('year',   year);
+  fd.append('price',  price);
+  fd.append('km',     km);
+  fd.append('status', selectedStatus);
+  fd.append('color',  color);
+  fd.append('trans',  trans);
+
+  const fileInput = document.getElementById('f_img');
+  if (fileInput.files[0]) fd.append('image', fileInput.files[0]);
+
+  const isEdit = editingId !== null;
+  const url    = isEdit ? `/api/cars/${editingId}` : '/api/cars';
+  const method = isEdit ? 'PUT' : 'POST';
+
+  setSubmitLoading(true);
+  try {
+    await apiFetch(url, { method, body: fd });
+    editingId = null;
+    resetForm();
+    await loadCars();
+    showToast(isEdit ? '✅ Data berhasil diperbarui!' : '✅ Kendaraan berhasil ditambahkan!');
+  } catch(e) {
+    showToast('Gagal menyimpan: ' + e.message, '#DC2626');
+  } finally {
+    setSubmitLoading(false);
+  }
+}
+
+// ── START EDIT ──
+function startEdit(id) {
+  const c = cars.find(x => x.id === id);
+  if (!c) return;
+
+  editingId = id;
+  document.getElementById('f_name').value  = c.name;
+  document.getElementById('f_year').value  = c.year;
+  document.getElementById('f_price').value = c.price;
+  document.getElementById('f_km').value    = c.km;
+  document.getElementById('f_color').value = c.color || '';
+  document.getElementById('f_trans').value = c.trans || 'Matik';
+  pickStatus(c.status);
+
+  // tampilkan gambar yang sudah ada
+  const img = document.getElementById('imgPreview');
+  if (c.img) {
+    img.src = c.img;
+    img.style.display = 'block';
+    document.getElementById('previewPlaceholder').style.display = 'none';
+    document.getElementById('fileNameTag').textContent = '📎 Gambar saat ini (upload baru untuk mengganti)';
+    document.getElementById('fileNameTag').style.display = 'block';
+  }
+
+  // Ubah UI ke mode edit
+  document.getElementById('editModeBanner').style.display = 'flex';
+  document.getElementById('submitLabel').textContent = 'Perbarui Kendaraan';
+  document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+}
+
+function cancelEdit() {
+  editingId = null;
+  resetForm();
+}
+
+// ── DELETE ──
+async function deleteCar(id) {
+  if (!confirm('Hapus kendaraan ini dari daftar?')) return;
+  try {
+    await apiFetch(`/api/cars/${id}`, { method: 'DELETE' });
+    await loadCars();
+    showToast('🗑️ Kendaraan dihapus.', '#DC2626');
+  } catch(e) {
+    showToast('Gagal menghapus: ' + e.message, '#DC2626');
+  }
+}
+
+// ── RESET FORM ──
+function resetForm() {
+  ['f_name','f_year','f_price','f_km','f_color'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f_trans').value = 'Matik';
+  document.getElementById('f_img').value   = '';
+  pickStatus('ready');
+  document.getElementById('imgPreview').style.display = 'none';
+  document.getElementById('previewPlaceholder').style.display = 'block';
+  document.getElementById('fileNameTag').style.display = 'none';
+  document.getElementById('editModeBanner').style.display = 'none';
+  document.getElementById('submitLabel').textContent = 'Tambah Kendaraan';
+  editingId = null;
+}
+
+function setSubmitLoading(on) {
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = on;
+  document.getElementById('submitLabel').textContent = on
+    ? (editingId ? 'Menyimpan...' : 'Menambahkan...')
+    : (editingId ? 'Perbarui Kendaraan' : 'Tambah Kendaraan');
+}
+
+// ── LOGIN MODAL ──
+function openLoginModal() {
+  document.getElementById('loginModal').classList.add('open');
+  setTimeout(() => document.getElementById('loginUser').focus(), 100);
+}
+function closeLoginModal() {
+  document.getElementById('loginModal').classList.remove('open');
+  document.getElementById('loginErr').classList.remove('show');
+}
+function backdropClose(e) {
+  if (e.target === document.getElementById('loginModal')) closeLoginModal();
+}
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if (u === CREDS.u && p === CREDS.p) {
+    closeLoginModal();
+    const ap = document.getElementById('adminPanel');
+    ap.style.display = 'block';
+    ap.scrollIntoView({ behavior: 'smooth' });
+    renderTable();
+    showToast('✅ Login berhasil! Selamat datang, Admin.');
+  } else {
+    document.getElementById('loginErr').classList.add('show');
+    document.getElementById('loginPass').value = '';
+    document.getElementById('loginPass').focus();
+  }
+}
+function doLogout() {
+  document.getElementById('adminPanel').style.display = 'none';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  showToast('👋 Anda telah keluar.', '#6B7280');
+}
+function togglePass() {
+  const inp = document.getElementById('loginPass');
+  const btn = document.getElementById('eyeBtn');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.innerHTML = inp.type === 'password' ? '&#128065;' : '&#128064;';
+}
+
+// ── TOAST ──
+function showToast(msg, bg='#16A34A') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.background = bg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── INIT ──
+loadCars();
+</script>
+</body>
+</html>
